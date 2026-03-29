@@ -6,45 +6,40 @@ void main() {
 
 class MediaIconApp extends StatelessWidget {
   const MediaIconApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Media and Icons',
       theme: ThemeData(useMaterial3: true),
-      home: const BasicImageScreen(),
+      home: const ImageGallery(),
     );
   }
 }
 
-class BasicImageScreen extends StatelessWidget {
-  const BasicImageScreen({super.key});
+class ImageGallery extends StatelessWidget {
+  const ImageGallery({super.key});
   @override
   Widget build(BuildContext context) {
+    final urls = List.generate(12, (i) => 'https://picsum.photos/seed/$i/400');
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Images - Step 2')),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Local image (asset)
-            Image.asset(
-              'assets/images/flutter_logo.png',
-              width: 120,
-              height: 120,
-              fit: BoxFit.cover,
-            ),
-            const SizedBox(height: 24),
-            // Network image
-            ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: Image.network(
-                'https://picsum.photos/400',
-                width: 400,
-                height: 150,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ],
+      appBar: AppBar(title: const Text('Images - Step 3')),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: GridView.builder(
+          itemCount: urls.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+          ),
+          itemBuilder: (context, index) {
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.network(urls[index], fit: BoxFit.cover),
+            );
+          },
         ),
       ),
     );
