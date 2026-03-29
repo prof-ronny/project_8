@@ -21,7 +21,7 @@ class BasicImageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Images - Step 1')),
+      appBar: AppBar(title: const Text('Images - Step 2')),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -31,10 +31,19 @@ class BasicImageScreen extends StatelessWidget {
               'assets/images/flutter_logo.png',
               width: 120,
               height: 120,
+              fit: BoxFit.cover,
             ),
             const SizedBox(height: 24),
             // Network image
-            Image.network('https://picsum.photos/250', width: 400, height: 150),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.network(
+                'https://picsum.photos/400',
+                width: 400,
+                height: 150,
+                fit: BoxFit.cover,
+              ),
+            ),
           ],
         ),
       ),
