@@ -24,7 +24,7 @@ class ImageGallery extends StatelessWidget {
     final urls = List.generate(12, (i) => 'https://picsum.photos/seed/$i/400');
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Images - Step 3')),
+      appBar: AppBar(title: const Text('Images - Step 4')),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: GridView.builder(
@@ -35,13 +35,47 @@ class ImageGallery extends StatelessWidget {
             crossAxisSpacing: 8,
           ),
           itemBuilder: (context, index) {
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(urls[index], fit: BoxFit.cover),
-            );
+            return GalleryItem(url: urls[index]);
           },
         ),
       ),
+    );
+  }
+}
+
+class GalleryItem extends StatefulWidget {
+  final String url;
+  const GalleryItem({super.key, required this.url});
+  @override
+  State<GalleryItem> createState() => _GalleryItemState();
+}
+
+class _GalleryItemState extends State<GalleryItem> {
+  bool favorite = false;
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.network(widget.url, fit: BoxFit.cover),
+          ),
+        ),
+        Positioned(
+          top: 4,
+          right: 4,
+          child: IconButton(
+            icon: Icon(
+              favorite ? Icons.favorite : Icons.favorite_border,
+              color: Colors.redAccent,
+            ),
+            onPressed: () {
+              setState(() => favorite = !favorite);
+            },
+          ),
+        ),
+      ],
     );
   }
 }
